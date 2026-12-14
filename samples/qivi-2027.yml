@@ -1,0 +1,100 @@
+# =====================================================================
+#  QIVI 2027 — sample content file
+#  To use it: rename to workshop.yml and put it in the _data/ folder
+#  (replacing the existing one).
+#
+#  Source: https://ijcnn.org/2027/workshop/first-ijcnn-workshop-on-quantum-innovations-for-visual-intelligence-qivi-2027
+#  and the IJCNN 2027 call for papers (https://ijcnn.org/2027/authors/call-for-papers),
+#  as of Dec 14, 2026.
+#
+#  Lines marked  TODO  are things the public pages don't say yet.
+# =====================================================================
+
+# ---------- Basics ----------
+short_name: "QIVI 2027"
+name: "First IJCNN Workshop on Quantum Innovations for Visual Intelligence (QIVI 2027)"
+conference: "Held in conjunction with the International Joint Conference on Neural Networks (IJCNN 2027)"
+date: "June 14–18, 2027"          # TODO: replace with the exact workshop day once scheduled
+location: "Cape Town, South Africa"
+format: "Half-day workshop"
+description: "A workshop at IJCNN 2027 on quantum computing, machine learning and computer vision for quantum-native visual intelligence."
+
+brand_color: "#0b6e75"
+banner_image: ""
+
+# ---------- Links ----------
+links:
+  submit: ""                       # TODO: Microsoft CMT submission link
+  template: "https://www.ieee.org/conferences/publishing/templates.html"
+  conference: "https://ijcnn.org/2027"
+
+# ---------- Call for papers ----------
+about: |
+  QIVI 2027 brings together researchers in quantum machine learning and computer vision to map out current directions, share early results, and discuss the open challenges in building quantum-native visual intelligence.
+
+  The workshop covers the intersection of quantum computing, machine learning and computer vision. Related areas, including quantum optimization and hybrid quantum-classical models, are also in scope.
+
+topics:
+  - "Quantum-enhanced machine learning and vision: quantum circuits, variational models, hybrid networks"
+  - "Quantum representations of images and videos: amplitude encoding, pixel-based representations, qubit-efficient state preparation"
+  - "Quantum-inspired classical vision models: tensor networks, graph-based formulations, entanglement-inspired attention"
+  - "Quantum error mitigation and noise-resilient inference: zero-noise extrapolation, probabilistic post-processing"
+  - "Quantum vision for real-world tasks: remote sensing, medical imaging, materials inspection"
+  - "Quantum robotics: quantum vision for robot perception and autonomous navigation"
+
+# ---------- Important dates ----------
+# These are the IJCNN 2027 main-conference dates.
+# TODO: replace with workshop-specific deadlines if QIVI sets its own.
+dates:
+  - date: 2027-01-31
+    label: Paper submission deadline
+  - date: 2027-03-15
+    label: Acceptance notification
+  - date: 2027-04-12
+    label: Camera-ready due
+  - date: 2027-06-14
+    label: IJCNN 2027 begins (runs to June 18)
+dates_note: "Dates follow the IJCNN 2027 main conference schedule and may be adjusted for the workshop."
+
+# ---------- Submission guidelines ----------
+submission:
+  - title: Format
+    text: Complete papers of up to six pages in the IEEE two-column conference proceedings format.
+  - title: Where to submit
+    text: Submissions are handled through Microsoft CMT, following the [IJCNN 2027 call for papers](https://ijcnn.org/2027/authors/call-for-papers).
+  - title: Registration
+    text: See [IJCNN 2027 registration](https://ijcnn.org/2027/registration/registration-information) for presenter registration requirements.
+
+# ---------- Program ----------
+# TODO: add sessions once the schedule is set. Example item:
+#  - time: "09:00"
+#    title: Opening remarks
+program_note: ""
+program: []
+
+# ---------- Keynote speakers ----------
+# TODO: add invited speakers (name, affiliation, talk, abstract, photo)
+keynotes: []
+
+# ---------- Organizers ----------
+organizers:
+  - name: Guilherme DeSouza
+    role: Organizer
+    affiliation: University of Missouri
+    photo: ""
+  # TODO: add co-organizers
+
+# ---------- Technical program committee ----------
+# TODO: add members (name, affiliation)
+committee: []
+
+# ---------- Venue ----------
+venue: |
+  QIVI 2027 takes place during IJCNN 2027 at the Cape Town International Convention Centre in Cape Town, South Africa. Registration is handled through the main conference.
+
+  [IJCNN 2027 venue information →](https://ijcnn.org/2027/venue)
+remote: ""
+
+# ---------- Contact ----------
+contact_email: ""                  # TODO: organizer contact email (the Contact section is hidden until set)
+footer: "© 2027 QIVI Workshop Organizers."

@@ -1,0 +1,149 @@
+# =====================================================================
+#  WORKSHOP CONTENT — edit this file to update the whole website.
+#
+#  Rules of thumb:
+#   • Keep the indentation (2 spaces). Don't use tabs.
+#   • Text with a colon (:) in it must be wrapped in "double quotes".
+#   • Lines starting with "- " are list items; copy a whole item to add one.
+#   • Delete a whole section (or leave its list empty: [] ) to hide it;
+#     its menu link disappears too.
+#   • Longer text fields accept Markdown: **bold**, *italic*, [link](https://...)
+# =====================================================================
+
+# ---------- Basics ----------
+short_name: "REI 2027"
+name: "Workshop on Resilient Edge Intelligence (REI 2027)"
+conference: "Held in conjunction with the IEEE Conference on Networked Systems 2027"
+date: "June 14, 2027"
+location: "Lisbon, Portugal"
+format: "Half-day, hybrid"
+description: "A half-day workshop on keeping edge AI correct, available and secure."
+
+# Main colour of the site (any CSS colour)
+brand_color: "#1240e0"
+
+# Optional banner image instead of the network graphic, e.g. "assets/banner.png"
+banner_image: ""
+
+# ---------- Links ----------
+links:
+  submit: "https://edas.info"
+  template: "https://www.ieee.org/conferences/publishing/templates.html"
+  conference: "https://example.org/conference"
+
+# ---------- Call for papers ----------
+about: |
+  Edge devices now run inference, training and control loops that used to live in the data centre. They do it on flaky links, tight energy budgets and hardware that fails. REI 2027 brings together researchers in networking, machine learning and embedded systems to discuss how to keep edge intelligence correct, available and secure when conditions are poor.
+
+  We welcome full papers presenting original work, short papers on work in progress, and position papers that challenge current assumptions. Accepted papers will appear in the conference companion proceedings and be submitted to IEEE *Xplore*.
+
+topics:
+  - Fault-tolerant distributed inference
+  - Federated and split learning under churn
+  - Energy-aware model compression
+  - Security and attestation for edge AI
+  - Benchmarks, datasets and testbeds
+  - Deployment experience and negative results
+
+# ---------- Important dates ----------
+# Use YYYY-MM-DD. Past dates are crossed out automatically on the site.
+dates:
+  - date: 2027-02-20
+    label: Paper submission deadline
+  - date: 2027-03-27
+    label: Notification of acceptance
+  - date: 2027-04-10
+    label: Camera-ready due
+  - date: 2027-06-14
+    label: Workshop day
+dates_note: "All deadlines are 23:59 Anywhere on Earth (AoE)."
+
+# ---------- Submission guidelines ----------
+submission:
+  - title: Format
+    text: "Use the IEEE conference template (two-column, 10pt). Full papers: up to 6 pages; short and position papers: up to 4 pages, references included."
+  - title: Review
+    text: Double-blind. Remove author names and affiliations, and cite your own work in the third person.
+  - title: Where to submit
+    text: Submit a PDF through [EDAS](https://edas.info).
+  - title: Presentation
+    text: At least one author of each accepted paper must register for the workshop and present, in person or remotely.
+
+# ---------- Program ----------
+program_note: "Tentative · all times local (WEST, UTC+1)"
+program:
+  - time: "09:00"
+    title: Opening remarks
+  - time: "09:10"
+    title: "Keynote: When the network goes away"
+    detail: Prof. Ana Ribeiro
+  - time: "10:00"
+    title: Session 1 — Robust inference
+    detail: Three full papers, 15 min + 5 min Q&A each
+  - time: "11:00"
+    title: Coffee break
+    break: true
+  - time: "11:30"
+    title: Session 2 — Learning at the edge
+    detail: Two full papers and three short papers
+  - time: "12:40"
+    title: Panel and best paper award
+  - time: "13:00"
+    title: Closing
+
+# ---------- Keynote speakers ----------
+# photo is optional, e.g. "assets/ribeiro.jpg" (initials are shown otherwise)
+keynotes:
+  - name: Prof. Ana Ribeiro
+    affiliation: University of Example
+    talk: When the network goes away
+    abstract: A short abstract of the talk goes here, two or three sentences on what the audience will learn, followed by a one-paragraph speaker bio.
+    photo: ""
+
+# ---------- Organizers ----------
+organizers:
+  - name: Jordan Kim
+    role: General chair
+    affiliation: Example Institute of Technology
+    photo: ""
+  - name: Priya Menon
+    role: TPC co-chair
+    affiliation: University of Sample
+  - name: Lukas Schmidt
+    role: TPC co-chair
+    affiliation: Placeholder Labs
+  - name: Maya Okafor
+    role: Publicity chair
+    affiliation: Demo University
+
+# ---------- Technical program committee ----------
+committee:
+  - name: Alex Chen
+    affiliation: University A
+  - name: Sara Haddad
+    affiliation: University B
+  - name: Tomás García
+    affiliation: Company C
+  - name: Yuki Tanaka
+    affiliation: University D
+  - name: Emma Larsen
+    affiliation: Institute E
+  - name: Ravi Patel
+    affiliation: University F
+  - name: Chloé Martin
+    affiliation: Company G
+  - name: Daniel Osei
+    affiliation: University H
+  - name: Hana Novak
+    affiliation: University I
+
+# ---------- Venue ----------
+venue: |
+  The workshop takes place at the main conference venue, the Lisbon Congress Centre, room to be announced. Registration is handled through the main conference; select REI 2027 when you register.
+
+  [Main conference website →](https://example.org/conference)
+remote: Sessions are streamed for registered remote attendees. Remote presenters should send a recorded backup of their talk to the chairs one week before the workshop.
+
+# ---------- Contact ----------
+contact_email: rei2027-chairs@example.org
+footer: "© 2027 REI Workshop Organizers. IEEE is a trademark of the Institute of Electrical and Electronics Engineers."

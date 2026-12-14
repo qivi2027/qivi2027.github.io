@@ -1,0 +1,5 @@
+# Site settings. You normally don't need to change anything here;
+# all workshop content lives in _data/workshop.yml
+markdown: kramdown
+exclude:
+  - README.md

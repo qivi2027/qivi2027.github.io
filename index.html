@@ -1,0 +1,219 @@
+---
+# This page is filled in from _data/workshop.yml — edit that file, not this one.
+---
+{%- assign w = site.data.workshop -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ w.name }}</title>
+<meta name="description" content="{{ w.description }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+{%- if w.brand_color %}
+<style>:root{--brand:{{ w.brand_color }};--accent:light-dark({{ w.brand_color }},#7d9bff)}</style>
+{%- endif %}
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">{{ w.short_name }}</a>
+    <div class="links">
+      {%- if w.about or w.topics %}<a href="#cfp">Call for papers</a>{% endif %}
+      {%- if w.dates and w.dates.size > 0 %}<a href="#dates">Dates</a>{% endif %}
+      {%- if w.submission and w.submission.size > 0 %}<a href="#submission">Submission</a>{% endif %}
+      {%- if w.program and w.program.size > 0 %}<a href="#program">Program</a>{% endif %}
+      {%- if w.keynotes and w.keynotes.size > 0 %}<a href="#speakers">Keynotes</a>{% endif %}
+      {%- if w.organizers and w.organizers.size > 0 %}<a href="#organizers">Organizers</a>{% endif %}
+      {%- if w.venue or w.remote %}<a href="#venue">Venue</a>{% endif %}
+      {%- if w.contact_email and w.contact_email != "" %}<a href="#contact">Contact</a>{% endif %}
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      {%- if w.conference %}<p class="kicker">{{ w.conference }}</p>{% endif %}
+      <h1>{{ w.name }}</h1>
+      <p class="meta"><strong>{{ w.date }}</strong>{% if w.location %} · {{ w.location }}{% endif %}{% if w.format %} · {{ w.format }}{% endif %}</p>
+      <div class="btns">
+        {%- if w.submission and w.submission.size > 0 %}<a class="btn" href="#submission">Submit a paper</a>{% endif %}
+        {%- if w.program and w.program.size > 0 %}<a class="btn ghost" href="#program">See the program</a>{% endif %}
+      </div>
+    </div>
+    {%- if w.banner_image and w.banner_image != "" %}
+    <img class="banner" src="{{ w.banner_image }}" alt="">
+    {%- else %}
+    <svg viewBox="0 0 400 300" role="img" aria-label="Network of edge devices connected to a central node">
+      <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
+        <path d="M200 150 L70 60 M200 150 L330 60 M200 150 L60 220 M200 150 L340 230 M200 150 L200 40 M200 150 L200 270 M70 60 L200 40 L330 60 M60 220 L200 270 L340 230 M70 60 L60 220 M330 60 L340 230"/>
+      </g>
+      <g fill="#fff">
+        <circle cx="200" cy="150" r="22"/>
+        <circle cx="70" cy="60" r="11"/><circle cx="330" cy="60" r="11"/>
+        <circle cx="60" cy="220" r="11"/><circle cx="340" cy="230" r="11"/>
+        <circle cx="200" cy="40" r="8"/><circle cx="200" cy="270" r="8"/>
+      </g>
+      <circle cx="200" cy="150" r="44" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 6"/>
+      <circle cx="200" cy="150" r="70" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-dasharray="2 8"/>
+    </svg>
+    {%- endif %}
+  </div>
+</header>
+
+{%- if w.about or w.topics %}
+<section id="cfp">
+  <div class="wrap cols">
+    <div>
+      <h2>Call for papers</h2>
+      {{ w.about | markdownify }}
+    </div>
+    {%- if w.topics and w.topics.size > 0 %}
+    <div>
+      <h3 class="side-h">Topics of interest include</h3>
+      <ul class="topics">
+        {%- for t in w.topics %}
+        <li>{{ t }}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endif %}
+  </div>
+</section>
+{%- endif %}
+
+{%- if w.dates and w.dates.size > 0 %}
+<section id="dates" class="zone">
+  <div class="wrap">
+    <h2>Important dates</h2>
+    <div class="dates">
+      {%- for d in w.dates %}
+      <div class="date" data-date="{{ d.date | date: '%Y-%m-%d' }}"><b>{{ d.date | date: '%b %-d, %Y' }}</b><span>{{ d.label }}</span></div>
+      {%- endfor %}
+    </div>
+    {%- if w.dates_note %}<p class="note">{{ w.dates_note }}</p>{% endif %}
+  </div>
+</section>
+{%- endif %}
+
+{%- if w.submission and w.submission.size > 0 %}
+<section id="submission">
+  <div class="wrap">
+    <h2>Submission guidelines</h2>
+    <div class="steps">
+      {%- for s in w.submission %}
+      <div><h3>{{ s.title }}</h3>{{ s.text | markdownify }}</div>
+      {%- endfor %}
+    </div>
+    <p class="btns" style="margin-top:28px">
+      {%- if w.links.submit %}<a class="btn solid" href="{{ w.links.submit }}">Submit your paper</a>{% endif %}
+      {%- if w.links.template %}<a class="btn" style="border:1.5px solid var(--brand);color:var(--accent);background:transparent" href="{{ w.links.template }}">Get the IEEE template</a>{% endif %}
+    </p>
+  </div>
+</section>
+{%- endif %}
+
+{%- if w.program and w.program.size > 0 %}
+<section id="program" class="zone">
+  <div class="wrap">
+    <h2>Program</h2>
+    {%- if w.program_note and w.program_note != "" %}<p class="note prog-note">{{ w.program_note }}</p>{% endif %}
+    <table class="prog">
+      {%- for p in w.program %}
+      <tr{% if p.break %} class="brk"{% endif %}><td>{{ p.time }}</td><td>{% if p.break %}{{ p.title }}{% else %}<strong>{{ p.title }}</strong>{% endif %}{% if p.detail %}<div class="who">{{ p.detail }}</div>{% endif %}</td></tr>
+      {%- endfor %}
+    </table>
+  </div>
+</section>
+{%- endif %}
+
+{%- if w.keynotes and w.keynotes.size > 0 %}
+<section id="speakers">
+  <div class="wrap">
+    <h2>Keynote{% if w.keynotes.size > 1 %}s{% else %} speaker{% endif %}</h2>
+    {%- for k in w.keynotes %}
+    {%- assign parts = k.name | remove: "Prof. " | remove: "Dr. " | split: " " %}
+    <div class="keynote">
+      <div class="avatar">{% if k.photo and k.photo != "" %}<img src="{{ k.photo }}" alt="{{ k.name }}">{% else %}{{ parts.first | slice: 0 }}{{ parts.last | slice: 0 }}{% endif %}</div>
+      <div>
+        <h3>{{ k.name }}</h3>
+        <p class="aff">{{ k.affiliation }}</p>
+        {%- if k.talk %}<p><strong>{{ k.talk }}.</strong></p>{% endif %}
+        {{ k.abstract | markdownify }}
+      </div>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}
+
+{%- if w.organizers and w.organizers.size > 0 %}
+<section id="organizers" class="zone">
+  <div class="wrap">
+    <h2>Organizing committee</h2>
+    <div class="people">
+      {%- for o in w.organizers %}
+      {%- assign parts = o.name | remove: "Prof. " | remove: "Dr. " | split: " " %}
+      <div class="person"><div class="avatar">{% if o.photo and o.photo != "" %}<img src="{{ o.photo }}" alt="{{ o.name }}">{% else %}{{ parts.first | slice: 0 }}{{ parts.last | slice: 0 }}{% endif %}</div><div><b>{{ o.name }}</b><span>{{ o.role }}{% if o.role and o.affiliation %} · {% endif %}{{ o.affiliation }}</span></div></div>
+      {%- endfor %}
+    </div>
+    {%- if w.committee and w.committee.size > 0 %}
+    <h3 class="pc-h">Technical program committee</h3>
+    <ul class="pc">
+      {%- for m in w.committee %}
+      <li>{{ m.name }}{% if m.affiliation %} <span>· {{ m.affiliation }}</span>{% endif %}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+</section>
+{%- endif %}
+
+{%- if w.venue or w.remote %}
+<section id="venue">
+  <div class="wrap cols">
+    <div>
+      <h2>Venue and registration</h2>
+      {{ w.venue | markdownify }}
+    </div>
+    {%- if w.remote and w.remote != "" %}
+    <div>
+      <h3 class="side-h">Remote attendance</h3>
+      {{ w.remote | markdownify }}
+    </div>
+    {%- endif %}
+  </div>
+</section>
+{%- endif %}
+
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      {%- if w.contact_email and w.contact_email != "" %}
+      <h2 style="font-size:26px;margin-bottom:10px">Contact</h2>
+      <p style="margin:0">Questions? Email the chairs at <a href="mailto:{{ w.contact_email }}">{{ w.contact_email }}</a></p>
+      {%- endif %}
+    </div>
+    <div style="align-self:end"><small>{{ w.footer }}</small></div>
+  </div>
+</footer>
+
+<script>
+{
+  // Cross out past dates and highlight the next one, using today's local date.
+  const d = new Date();
+  const today = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  let nextMarked = false;
+  for (const el of document.querySelectorAll('.date[data-date]')) {
+    if (el.dataset.date < today) el.classList.add('past');
+    else if (!nextMarked) { el.classList.add('next'); nextMarked = true; }
+  }
+}
+</script>
+</body>
+</html>
