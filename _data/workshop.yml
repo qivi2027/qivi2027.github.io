@@ -1,11 +1,5 @@
 # =====================================================================
-#  QIVI 2027 — sample content file
-#  To use it: rename to workshop.yml and put it in the _data/ folder
-#  (replacing the existing one).
-#
-#  Source: https://ijcnn.org/2027/workshop/first-ijcnn-workshop-on-quantum-innovations-for-visual-intelligence-qivi-2027
-#  and the IJCNN 2027 call for papers (https://ijcnn.org/2027/authors/call-for-papers),
-#  as of Dec 14, 2026.
+#  QIVI 2027 —  content file
 #
 #  Lines marked  TODO  are things the public pages don't say yet.
 # =====================================================================
