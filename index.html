@@ -11,13 +11,30 @@
 <meta name="description" content="{{ w.description }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 {%- if w.brand_color %}
-<style>:root{--brand:{{ w.brand_color }};--accent:light-dark({{ w.brand_color }},#7d9bff)}</style>
+<style>:root{--brand:{{ w.brand_color }};--accent:{{ w.brand_color }}}</style>
 {%- endif %}
 </head>
 <body>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      {%- if w.conference %}<p class="kicker">{{ w.conference }}</p>{% endif %}
+      <h1>{{ w.name }}</h1>
+      <p class="meta"><strong>{{ w.date }}</strong>{% if w.location %} · {{ w.location }}{% endif %}{% if w.format %} · {{ w.format }}{% endif %}</p>
+      <div class="btns">
+        {%- if w.submission and w.submission.size > 0 %}<a class="btn" href="#submission">Submit a paper</a>{% endif %}
+        {%- if w.program and w.program.size > 0 %}<a class="btn ghost" href="#program">See the program</a>{% endif %}
+      </div>
+    </div>
+    {%- if w.banner_image and w.banner_image != "" %}
+    <img class="banner" src="{{ w.banner_image }}" alt="">
+    {%- endif %}
+  </div>
+</header>
 
 <nav>
   <div class="wrap">
@@ -34,37 +51,6 @@
     </div>
   </div>
 </nav>
-
-<header class="hero" id="top">
-  <div class="wrap">
-    <div>
-      {%- if w.conference %}<p class="kicker">{{ w.conference }}</p>{% endif %}
-      <h1>{{ w.name }}</h1>
-      <p class="meta"><strong>{{ w.date }}</strong>{% if w.location %} · {{ w.location }}{% endif %}{% if w.format %} · {{ w.format }}{% endif %}</p>
-      <div class="btns">
-        {%- if w.submission and w.submission.size > 0 %}<a class="btn" href="#submission">Submit a paper</a>{% endif %}
-        {%- if w.program and w.program.size > 0 %}<a class="btn ghost" href="#program">See the program</a>{% endif %}
-      </div>
-    </div>
-    {%- if w.banner_image and w.banner_image != "" %}
-    <img class="banner" src="{{ w.banner_image }}" alt="">
-    {%- else %}
-    <svg viewBox="0 0 400 300" role="img" aria-label="Network of edge devices connected to a central node">
-      <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
-        <path d="M200 150 L70 60 M200 150 L330 60 M200 150 L60 220 M200 150 L340 230 M200 150 L200 40 M200 150 L200 270 M70 60 L200 40 L330 60 M60 220 L200 270 L340 230 M70 60 L60 220 M330 60 L340 230"/>
-      </g>
-      <g fill="#fff">
-        <circle cx="200" cy="150" r="22"/>
-        <circle cx="70" cy="60" r="11"/><circle cx="330" cy="60" r="11"/>
-        <circle cx="60" cy="220" r="11"/><circle cx="340" cy="230" r="11"/>
-        <circle cx="200" cy="40" r="8"/><circle cx="200" cy="270" r="8"/>
-      </g>
-      <circle cx="200" cy="150" r="44" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 6"/>
-      <circle cx="200" cy="150" r="70" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-dasharray="2 8"/>
-    </svg>
-    {%- endif %}
-  </div>
-</header>
 
 {%- if w.about or w.topics %}
 <section id="cfp">
@@ -88,7 +74,7 @@
 {%- endif %}
 
 {%- if w.dates and w.dates.size > 0 %}
-<section id="dates" class="zone">
+<section id="dates">
   <div class="wrap">
     <h2>Important dates</h2>
     <div class="dates">
@@ -111,15 +97,15 @@
       {%- endfor %}
     </div>
     <p class="btns" style="margin-top:28px">
-      {%- if w.links.submit %}<a class="btn solid" href="{{ w.links.submit }}">Submit your paper</a>{% endif %}
-      {%- if w.links.template %}<a class="btn" style="border:1.5px solid var(--brand);color:var(--accent);background:transparent" href="{{ w.links.template }}">Get the IEEE template</a>{% endif %}
+      {%- if w.links.submit %}<a class="btn" href="{{ w.links.submit }}">Submit your paper</a>{% endif %}
+      {%- if w.links.template %}<a class="btn outline" href="{{ w.links.template }}">Get the IEEE template</a>{% endif %}
     </p>
   </div>
 </section>
 {%- endif %}
 
 {%- if w.program and w.program.size > 0 %}
-<section id="program" class="zone">
+<section id="program">
   <div class="wrap">
     <h2>Program</h2>
     {%- if w.program_note and w.program_note != "" %}<p class="note prog-note">{{ w.program_note }}</p>{% endif %}
@@ -153,7 +139,7 @@
 {%- endif %}
 
 {%- if w.organizers and w.organizers.size > 0 %}
-<section id="organizers" class="zone">
+<section id="organizers">
   <div class="wrap">
     <h2>Organizing committee</h2>
     <div class="people">
@@ -195,7 +181,7 @@
   <div class="wrap">
     <div>
       {%- if w.contact_email and w.contact_email != "" %}
-      <h2 style="font-size:26px;margin-bottom:10px">Contact</h2>
+      <h2>Contact</h2>
       <p style="margin:0">Questions? Email the chairs at <a href="mailto:{{ w.contact_email }}">{{ w.contact_email }}</a></p>
       {%- endif %}
     </div>
