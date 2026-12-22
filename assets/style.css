@@ -79,3 +79,13 @@ footer{margin-top:48px;padding:28px 0 40px;border-top:2px solid var(--ink)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 footer h2{color:var(--ink);font-size:22px;margin-bottom:6px}
 footer p{margin:0}footer small{color:var(--mute);font:14px "Work Sans",sans-serif}
+
+/* topics + flyer */
+.topics-h{margin-top:12px}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.topic{border:1px solid var(--line);border-top:3px solid var(--accent);padding:14px 18px;background:rgba(255,255,255,.35)}
+.topic h4{font:600 17px Fraunces,Georgia,serif;margin:0 0 6px}
+.topic p{margin:0;font-size:16px;color:var(--mute)}
+.flyer{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:32px;align-items:center;margin-top:40px}
+.flyer img{width:100%;height:auto;display:block;border:1px solid var(--line);box-shadow:0 4px 14px rgba(43,33,24,.15)}
+@media(max-width:600px){.flyer{grid-template-columns:minmax(0,1fr)}.flyer img{max-width:300px}}

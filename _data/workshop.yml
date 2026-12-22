@@ -8,7 +8,7 @@
 short_name: "QIVI 2027"
 name: "First IJCNN Workshop on Quantum Innovations for Visual Intelligence (QIVI 2027)"
 conference: "Held in conjunction with the International Joint Conference on Neural Networks (IJCNN 2027)"
-date: "June 14–18, 2027"          # TODO: replace with the exact workshop day once scheduled
+date: "Friday, June 18, 2027"
 location: "Cape Town, South Africa"
 format: "Half-day workshop"
 description: "A workshop at IJCNN 2027 on quantum computing, machine learning and computer vision for quantum-native visual intelligence."
@@ -18,52 +18,62 @@ banner_image: ""
 
 # ---------- Links ----------
 links:
-  submit: ""                       # TODO: Microsoft CMT submission link
+  submit: "https://cmt3.research.microsoft.com/IJCNN2027"
   template: "https://www.ieee.org/conferences/publishing/templates.html"
   conference: "https://ijcnn.org/2027"
 
 # ---------- Call for papers ----------
 about: |
-  QIVI 2027 brings together researchers in quantum machine learning and computer vision to map out current directions, share early results, and discuss the open challenges in building quantum-native visual intelligence.
+  QIVI 2027 unites the Quantum Machine Learning and Computer Vision communities to share early results, identify current directions, and discuss the challenges of building **quantum-native visual intelligence**.
 
-  The workshop covers the intersection of quantum computing, machine learning and computer vision. Related areas, including quantum optimization and hybrid quantum-classical models, are also in scope.
+  Work on quantum optimization, hybrid quantum–classical models and related areas is also welcome.
 
 topics:
-  - "Quantum-enhanced machine learning and vision: quantum circuits, variational models, hybrid networks"
-  - "Quantum representations of images and videos: amplitude encoding, pixel-based representations, qubit-efficient state preparation"
-  - "Quantum-inspired classical vision models: tensor networks, graph-based formulations, entanglement-inspired attention"
-  - "Quantum error mitigation and noise-resilient inference: zero-noise extrapolation, probabilistic post-processing"
-  - "Quantum vision for real-world tasks: remote sensing, medical imaging, materials inspection"
-  - "Quantum robotics: quantum vision for robot perception and autonomous navigation"
+  - title: "Quantum-Enhanced ML & Vision"
+    text: "Quantum circuits, variational quantum models and hybrid quantum–classical networks for visual data."
+  - title: "Quantum Representations of Images & Video"
+    text: "Amplitude encoding, pixel-based quantum representations and qubit-efficient state preparation."
+  - title: "Quantum-Inspired Classical Vision Models"
+    text: "Tensor networks, graph-based formulations and attention inspired by entanglement and interference."
+  - title: "Error Mitigation & Noise-Resilient Inference"
+    text: "Robust quantum vision pipelines on real hardware: error mitigation, zero-noise extrapolation, probabilistic post-processing."
+  - title: "Quantum Vision for Real-World Tasks"
+    text: "Remote sensing, medical imaging and materials inspection with quantum-enhanced or quantum-inspired methods."
+  - title: "Quantum Robotics"
+    text: "Quantum vision systems that improve robot perception, autonomous navigation and interaction."
+
+# Flyer (PDF + preview image shown on the page)
+flyer:
+  pdf: "assets/QIVI-2027-call-for-papers.pdf"
+  image: "assets/flyer-preview.png"
 
 # ---------- Important dates ----------
-# These are the IJCNN 2027 main-conference dates.
-# TODO: replace with workshop-specific deadlines if QIVI sets its own.
+# As given in the QIVI 2027 call for papers flyer.
 dates:
   - date: 2027-01-31
     label: Paper submission deadline
   - date: 2027-03-15
     label: Acceptance notification
   - date: 2027-04-12
-    label: Camera-ready due
-  - date: 2027-06-14
-    label: IJCNN 2027 begins (runs to June 18)
-dates_note: "Dates follow the IJCNN 2027 main conference schedule and may be adjusted for the workshop."
+    label: Camera-ready and author registration
+  - date: 2027-06-18
+    label: QIVI 2027 workshop (IJCNN 2027 runs June 14–18)
+dates_note: "Camera-ready papers are due together with author registration."
 
 # ---------- Submission guidelines ----------
 submission:
   - title: Format
-    text: Complete papers of up to six pages in the IEEE two-column conference proceedings format.
+    text: Full papers of up to 6 pages in the IJCNN 2027 template. Papers are peer-reviewed for originality, technical quality, relevance and rigor.
   - title: Where to submit
-    text: Submissions are handled through Microsoft CMT, following the [IJCNN 2027 call for papers](https://ijcnn.org/2027/authors/call-for-papers).
-  - title: Registration
-    text: See [IJCNN 2027 registration](https://ijcnn.org/2027/registration/registration-information) for presenter registration requirements.
+    text: Submit via [Microsoft CMT](https://cmt3.research.microsoft.com/IJCNN2027), following the [IJCNN 2027 call for papers](https://ijcnn.org/2027/authors/call-for-papers).
+  - title: Proceedings and registration
+    text: Accepted papers appear in the IJCNN 2027 proceedings. See [IJCNN 2027 registration](https://ijcnn.org/2027/registration/registration-information) for presenter registration requirements.
 
 # ---------- Program ----------
 # TODO: add sessions once the schedule is set. Example item:
 #  - time: "09:00"
 #    title: Opening remarks
-program_note: ""
+program_note: "Program: oral presentations, an invited keynote and an open-challenges discussion. The detailed schedule will be announced."
 program: []
 
 # ---------- Keynote speakers ----------
@@ -72,11 +82,18 @@ keynotes: []
 
 # ---------- Organizers ----------
 organizers:
-  - name: Guilherme DeSouza
+  - name: Gui N. DeSouza
     role: Organizer
     affiliation: University of Missouri
     photo: ""
-  # TODO: add co-organizers
+  - name: Filiz Bunyak Ersoy
+    role: Organizer
+    affiliation: University of Missouri
+    photo: ""
+  - name: Nouhaila Innan
+    role: Organizer
+    affiliation: NYU Abu Dhabi
+    photo: ""
 
 # ---------- Technical program committee ----------
 # TODO: add members (name, affiliation)

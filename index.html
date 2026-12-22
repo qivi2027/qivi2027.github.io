@@ -41,6 +41,7 @@
     <a class="brand" href="#top">{{ w.short_name }}</a>
     <div class="links">
       {%- if w.about or w.topics %}<a href="#cfp">Call for papers</a>{% endif %}
+      {%- if w.topics and w.topics.size > 0 %}<a href="#topics">Topics</a>{% endif %}
       {%- if w.dates and w.dates.size > 0 %}<a href="#dates">Dates</a>{% endif %}
       {%- if w.submission and w.submission.size > 0 %}<a href="#submission">Submission</a>{% endif %}
       {%- if w.program and w.program.size > 0 %}<a href="#program">Program</a>{% endif %}
@@ -54,22 +55,30 @@
 
 {%- if w.about or w.topics %}
 <section id="cfp">
-  <div class="wrap cols">
-    <div>
-      <h2>Call for papers</h2>
-      {{ w.about | markdownify }}
-    </div>
-    {%- if w.topics and w.topics.size > 0 %}
-    <div>
-      <h3 class="side-h">Topics of interest include</h3>
-      <ul class="topics">
-        {%- for t in w.topics %}
-        <li>{{ t }}</li>
-        {%- endfor %}
-      </ul>
-    </div>
-    {%- endif %}
+  <div class="wrap">
+    <h2>Call for papers</h2>
+    {{ w.about | markdownify }}
   </div>
+  {%- if w.topics and w.topics.size > 0 %}
+  <div class="wrap">
+    <h3 class="side-h topics-h" id="topics">Topics of interest include, but are not limited to</h3>
+    <div class="topic-grid">
+      {%- for t in w.topics %}
+      <div class="topic"><h4>{{ t.title }}</h4><p>{{ t.text }}</p></div>
+      {%- endfor %}
+    </div>
+  </div>
+  {%- endif %}
+  {%- if w.flyer and w.flyer.pdf %}
+  <div class="wrap flyer" id="flyer">
+    <a href="{{ w.flyer.pdf }}"><img src="{{ w.flyer.image }}" alt="QIVI 2027 call for papers flyer"></a>
+    <div>
+      <h3 class="side-h">Call for papers flyer</h3>
+      <p>Download the flyer to share with colleagues and students.</p>
+      <p class="btns"><a class="btn" href="{{ w.flyer.pdf }}">Download flyer (PDF)</a></p>
+    </div>
+  </div>
+  {%- endif %}
 </section>
 {%- endif %}
 
